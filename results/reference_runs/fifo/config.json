@@ -1,0 +1,68 @@
+{
+    "timestamp": "20260523_212959",
+    "sim_start": "2023-06-01 12:00:00",
+    "supercomputer": "deucalion_macc",
+    "clusters": [
+        {
+            "type": "arm_a64fx_fujitsu",
+            "num_nodes": 1632
+        },
+        {
+            "type": "x86_epyc_rome",
+            "num_nodes": 500
+        },
+        {
+            "type": "gpu_node_a100",
+            "num_nodes": 33
+        }
+    ],
+    "scheduling_policy": "FIFOPolicy",
+    "scheduling_policy_key": "fifo",
+    "dvfs_policy": "AdaptiveDVFSPolicy",
+    "dvfs_policy_key": "adaptive",
+    "alloc_strategy": "ComputePrioritizedStrategy",
+    "alloc_strategy_key": "compute-prioritized",
+    "budget_policy": "DaytimeRenewableBudgetPolicy",
+    "budget_policy_key": "daytime-renewable",
+    "budget_policy_details": {
+        "grid_power_limit": 200000,
+        "carbon_intensity_threshold_g_per_kwh": null,
+        "day_hours": [
+            8,
+            20
+        ],
+        "pv_charge_fraction": 0.7,
+        "day_grid_fraction": 0.5,
+        "night_grid_fraction": 1.0,
+        "low_carbon_grid_fraction": null,
+        "high_carbon_grid_fraction": null
+    },
+    "battery": {
+        "state_of_charge_min": 0.2,
+        "state_of_charge_max": 0.8,
+        "battery_energy_max": 2000000,
+        "charge_efficiency": 0.95,
+        "discharge_efficiency": 0.95,
+        "p_charge_max": 500000,
+        "p_discharge_max": 500000,
+        "initial_battery_energy": 1000000,
+        "final_battery_energy": 1000000
+    },
+    "node_failure_rate": 0.0,
+    "node_downtime_range": [
+        120.0,
+        600.0
+    ],
+    "actual_runtime_model": "work_based_cycles_plus_overhead",
+    "runtime_prediction_error_rate": 0.5,
+    "runtime_prediction_seed": 44,
+    "scheduler_step_size_s": 60,
+    "scheduler_adaptive_step": true,
+    "scheduler_debug_log": true,
+    "start_nodes_off": true,
+    "energy_scheduler_step_size_s": 300,
+    "microgrid_step_size_s": 60,
+    "microgrid_charge_power_constrained_to_surplus": false,
+    "eft_dvfs_alpha": 0.1,
+    "eft_dvfs_beta": 0.9
+}

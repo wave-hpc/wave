@@ -1,0 +1,15 @@
+{
+    "deucalion_macc": {
+        "arm_a64fx_fujitsu": 1632,
+        "x86_epyc_rome": 500,
+        "gpu_node_a100": 33
+    },
+    "lumi_eurohpc": {
+        "x86_epyc_milan": 2048,
+        "gpu_node_mi250x": 2560
+    },
+    "leonardo_eurohpc": {
+        "x86_intel_icelake": 1536,
+        "gpu_node_a100": 3456
+    }
+}

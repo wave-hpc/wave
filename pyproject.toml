@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wave-artifact"
+version = "0.1.0"
+description = "Anonymous artifact for workload-aware HPC energy simulation experiments."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "MIT" }
+dependencies = [
+  "docopt-ng>=0.6.2",
+  "loguru>=0.6.0",
+  "matplotlib>=3.8",
+  "mosaik>=3.2.0",
+  "mosaik-api-v3>=3.0.4",
+  "numpy>=1.26",
+  "pandas>=2.0.0",
+  "pulp>=2.8",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+notebook = ["ipykernel>=6", "notebook>=7"]
+sil = ["fastapi>=0.104.0", "requests>=2.26.0", "uvicorn>=0.23.0"]
+
+[tool.setuptools.packages.find]
+include = ["vessim*"]
+
+[tool.pytest.ini_options]
+filterwarnings = [
+  "error",
+  "ignore:datetime.datetime.utcfromtimestamp:DeprecationWarning:dateutil.tz.tz",
+]
